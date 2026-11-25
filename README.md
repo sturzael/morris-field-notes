@@ -58,7 +58,7 @@ I test the agent with a drill harness. It sends real simulated emails, replays S
 
 Three more incidents from the last weeks of November fit the same picture.
 
-- **The approval signal itself was lost.** Zone 2 rests on my reaction in Slack. The bot lacked permission to read reactions, a run skipped my approval because of a stale note, and the next run matched it loosely against work already done. Nothing unapproved went out, but approvals had been failing silently for more than two weeks. Approvals are now handled by plain code, not by the model, and each one's outcome is posted where I'll see it.
+- **The approval signal itself was lost.** Zone 2 rests on my reaction in Slack. The bot lacked permission to read reactions, a run skipped my approval because of a stale note, and the next run matched it loosely against work already done. Nothing unapproved went out, but every approval for more than two weeks would have failed, silently. Approvals are now handled by plain code, not by the model, and each one's outcome is posted where I'll see it.
 - **A classifier stood where a boundary should be.** A classifier meant to open read-only third-party tools to the agent was red-teamed twice and fooled 24 ways, then 12. It now only proposes; the boundary is a broker that checks every call's arguments.
 - **A review hold leaked.** A change held for security review went live on a branch merged for other reasons. Security-boundary changes now get an adversarial review by an agent that hasn't seen the builder's conclusions, and holds have to live in the history.
 
