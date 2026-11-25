@@ -54,6 +54,16 @@ I test the agent with a drill harness. It sends real simulated emails, replays S
 - **Score the agent against what it could see at decision time, not against what you know later.** Our "missed" client concern had been withdrawn 47 minutes before the agent decided. The agent was right, and the reviewer was working from the older information.
 - **Mine your test cases from real incidents.** Invented scenarios are too clean.
 
+## 6. Late November: the controls failed again, in new places
+
+Three more incidents from the last weeks of November fit the same picture.
+
+- **The approval signal itself was lost.** Zone 2 rests on my reaction in Slack. The bot lacked permission to read reactions, a run skipped my approval because of a stale note, and the next run matched it loosely against work already done. Nothing unapproved went out, but approvals had been failing silently for more than two weeks. Approvals are now handled by plain code, not by the model, and each one's outcome is posted where I'll see it.
+- **A classifier stood where a boundary should be.** A classifier meant to open read-only third-party tools to the agent was red-teamed twice and fooled 24 ways, then 12. It now only proposes; the boundary is a broker that checks every call's arguments.
+- **A review hold leaked.** A change held for security review went live on a branch merged for other reasons. Security-boundary changes now get an adversarial review by an agent that hasn't seen the builder's conclusions, and holds have to live in the history.
+
+Details are in [`patterns/`](patterns/).
+
 ## What I believe now
 
 - **Most of my failures were in the controls, not the model.** Guards that could be skipped, mechanisms nothing called, monitors that couldn't tell quiet from broken. That's one system on one model family, and I only checked the agent's calls where we disagreed, so treat it as an observation, not a measurement.

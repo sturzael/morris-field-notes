@@ -34,3 +34,19 @@ Two things keep a floor from replacing the judgement it backs up:
 And **floor every path**. If requests can arrive three ways and only one is floored, an empty store still means "not instrumented" rather than "nothing owed", which is the ambiguity the floor was meant to remove.
 
 **The test:** for every rule of the form "the agent should record or track X", ask what the store looks like if the agent simply never does it, and how long it would take anyone to notice. If the answers are "identical to a quiet day" and "indefinitely", it needs a floor.
+
+## Later: the approval itself was left to judgement
+
+The charter's Zone 2 rests on one signal: I react to a proposal in Slack, the reaction is checked against my user ID, and only then does the agent act. In late November one of my approvals went nowhere. Looking into it showed that every approval since early in the month would have failed the same way, silently.
+
+Three faults lined up:
+
+1. **A missing permission.** The bot lacked permission to read reactions, so the approval check could never see mine. It failed closed, which was the right default, and it said nothing.
+2. **A skip.** The run that saw the reaction set it aside because of a stale note saying another job owned that thread.
+3. **A loose match.** The next run compared the item against things already handled by substring, found a near-match, and treated it as done.
+
+Nothing unapproved was ever sent. But the owner's approval, the one control the charter leans on, was being interpreted by a model each run, and the model's reading could be derailed by a stale note or a fuzzy comparison.
+
+The fix took the model out of it. Approvals are now read by plain code before the agent runs: a proposal with my reaction goes through the same, unchanged send guard, and the outcome, sent or not sent with the reason, is posted under the proposal where I'll see it.
+
+**The authorising signal is the last thing to leave to judgement.** If an approval can be lost without anyone being told, the system has a silent veto. Make approvals deterministic code, match them by identity rather than by wording, and report each one's outcome where the approver is looking.

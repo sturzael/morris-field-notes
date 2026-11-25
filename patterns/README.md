@@ -13,10 +13,12 @@ These are field-tested rules from running a production agent. Each one came from
 
 - [A shared identity needs attribution](a-shared-identity-needs-attribution.md): when humans and agents share an identity, a missing record looks like a rogue actor, or like an agent success.
 - [An action in an agent's interface instructs that agent](an-action-in-an-agents-interface-instructs-that-agent.md): doing an agent's task for it hides what blocked it and destroys the measurement.
-- [Give judgement a mechanical floor](give-judgement-a-mechanical-floor.md): an instruction to "record X" left to judgement produces an empty store that looks like a quiet day.
-- [Audit your instruments by what they caught](audit-your-instruments-by-what-they-caught.md): seven of eleven incidents in one week were the oversight machinery itself failing.
+- [Give judgement a mechanical floor](give-judgement-a-mechanical-floor.md): an instruction to "record X" left to judgement produces an empty store that looks like a quiet day; and the owner's approval is the last thing to leave to judgement.
+- [Audit your instruments by what they caught](audit-your-instruments-by-what-they-caught.md): seven of eleven incidents in one week were the oversight machinery itself failing; and a flapping alarm that was really a stall.
+- [A classifier is not a security boundary](a-classifier-is-not-a-security-boundary.md): two red-team rounds got through a tool classifier 24 and then 12 ways; it can propose, the broker enforcing argument shape is the boundary.
+- [Review without the builder's conclusions](review-without-the-builders-conclusions.md): an adversarial reviewer that hasn't seen the builder's write-up, and holds that live in the history rather than in a ticket.
 
 ## Evaluation
 
 - [One verdict per message loses the minority signal](agent-classification-loses-the-minority-signal.md): single-verdict triage drops the item that matters, and re-classification erases the evidence.
-- [Judge-scored agent tests](judge-scored-agent-tests.md): harness rules that stop a model-judged test suite from producing false passes.
+- [Judge-scored agent tests](judge-scored-agent-tests.md): harness rules that stop a model-judged test suite from producing false passes, and an automatic rollback from firing on harness failures.
