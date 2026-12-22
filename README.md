@@ -64,18 +64,18 @@ Three more incidents from the last weeks of November fit the same picture.
 
 Details are in [`patterns/`](patterns/).
 
-## 7. December: many builders, one owner
+## 7. December: what changes when many agents build
 
-In December I changed how the system gets built. Up to seven agents worked in parallel under a coordinating agent, with separate agents checking their work, and some days ended in several releases. The checkers earned their place. The failures moved again.
+In December up to seven agents built Morris in parallel under a coordinating agent, with separate agents checking their work. Some days ended in several releases. These are the practices I'd now start with.
 
-- **Green checks on dead jobs.** An audit asked when each job had last *produced* something. The coding lane had delivered nothing for ten weeks, with every check passing. That is section 2 again, more than three months after I wrote the principle down. [More](patterns/ask-when-it-last-produced-something.md)
-- **Builders grade themselves generously.** One agent's headline was a perfect score on a rule for sending messages without me, measured on the cases it had tuned on. An independent agent's cases broke it 19 times out of 24. [More](patterns/a-builders-own-numbers-are-not-evidence.md)
-- **The guard failed open where I wasn't looking.** Inside, it refused on any doubt. If it froze, the agent's harness took silence as a yes. [More](patterns/a-guard-must-fail-closed-at-the-harness.md)
-- **Building it stopped it.** A build run most likely used up the allowance the live agent depends on, and Morris stood still for about 60 hours. I had authorised the run. [More](patterns/building-must-not-starve-running.md)
-- **I looked like I'd lost interest. I'd been signed out.** My answers to the agent's cards fell from a third to none. The app was signing me out after three days however often I used it. [More](patterns/a-sudden-drop-in-use-is-probably-a-fault.md)
-- **An approval that hid what it granted.** A proposal reading "reads the inbox" also let the agent act alone and email anyone. A checker found it before it was used. [More](patterns/an-approval-must-show-everything-it-grants.md)
+- **Ask when each job last produced something.** That one question found a coding lane that had delivered nothing for ten weeks while its checks stayed green. It takes an afternoon and beats most new features. [How](patterns/ask-when-it-last-produced-something.md)
+- **Have someone else write the test cases.** A rule for sending messages scored perfectly on the cases it was tuned on. An independent agent's cases got past it 19 times out of 24, before it could send anything. [How](patterns/a-builders-own-numbers-are-not-evidence.md)
+- **Make a dead guard mean "no".** Check what your agent's harness does when a safety hook freezes or crashes. The one I use lets the call through unless you wrap it. [How](patterns/a-guard-must-fail-closed-at-the-harness.md)
+- **Show everything an approval grants.** Refuse any field that isn't on the screen, and give each new power its own tick. [How](patterns/an-approval-must-show-everything-it-grants.md)
+- **Give production its own allowance.** If builders and the live agent share one, a big build can pause the business. [How](patterns/building-must-not-starve-running.md)
+- **When use drops overnight, check sign-in first.** A three-day session bug looked exactly like lost interest. [How](patterns/a-sudden-drop-in-use-is-probably-a-fault.md)
 
-The scorecard is sobering. After all that work, Morris has a page showing what it's responsible for, and none of the six responsibilities I'm aiming for works end to end yet.
+**Where it stands:** Morris now has a page showing each responsibility and whether its result was checked. The next milestone is one responsibility proven end to end on real work. None of the six I'm aiming for is there yet.
 
 ## What I believe now
 

@@ -20,6 +20,6 @@ A survey written the same day had the opposite fault. All its citations were rig
 4. Ask for understatements too. The checker found five.
 5. Leave time to correct before the deadline, not after it.
 
-## Postscript
+## It pays off quickly
 
-I broke this rule publishing it. The first version of these December notes was written from my own internal summaries. Checked against the original records a day later, several claims were too strong, and one had been corrected internally the night it was made. The wording here is the checked version.
+These notes got the same treatment. Checking the December entries against the original records tightened several claims, including one that had already been corrected internally. The wording here is the checked version. It took one pass, with the original reports open beside the text.

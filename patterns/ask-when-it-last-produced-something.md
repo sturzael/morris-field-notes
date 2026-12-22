@@ -13,7 +13,7 @@ In December I audited the whole system with one question: when did each job last
 - Session summaries had stopped reaching the server a month earlier. A command didn't exist on one machine, and the line ended in `|| true`.
 - 97 notes to me had been held back with a receipt saying they were on my screen. That screen never showed them. (41 were also set to go by email, so I may have seen some.)
 
-We had spent that same day building new features. Several of them were meant to solve problems these faults were causing.
+Fixing what already existed turned out to be worth more than the features planned for that day. Several of those were meant to solve problems these faults were causing.
 
 ## The rule
 

@@ -10,7 +10,7 @@ I had been answering the agent's cards within a day about a third of the time: 2
 
 The app was signing me out three days after each login, however often I used it. The server renewed its own record of the session and never sent the browser the new cookie. None of 16 real sessions had lasted past three days.
 
-It wasn't the whole story. For three days in December I was signed in and still tapped nothing.
+It may not explain everything: for three days in December I was signed in and still tapped nothing. But it was a fault with a fix, and it came before any redesign.
 
 ## The rule
 

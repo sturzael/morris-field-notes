@@ -10,7 +10,7 @@ These are field-tested rules from running a production agent. Each one came from
 - [In an unattended system, a question is a failure](in-an-unattended-system-a-question-is-a-failure.md): a headless run that ends by asking something did nothing, and exited 0.
 - [Ask when it last produced something](ask-when-it-last-produced-something.md): every check was green while the coding lane delivered nothing for ten weeks.
 - [A summary of a summary is not sourced](a-summary-of-a-summary-is-not-sourced.md): every link resolved, and 17 of 42 claims were wrong or overstated.
-- [A sudden drop in use is probably a fault](a-sudden-drop-in-use-is-probably-a-fault.md): I hadn't lost interest; the app kept signing me out.
+- [A sudden drop in use is probably a fault](a-sudden-drop-in-use-is-probably-a-fault.md): it looked like lost interest; the app was signing the user out every three days.
 
 ## Oversight
 
