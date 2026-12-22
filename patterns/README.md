@@ -8,6 +8,8 @@ These are field-tested rules from running a production agent. Each one came from
 - [A reader that cannot read must not report zero](a-reader-that-cannot-read-must-not-report-zero.md): "nothing new" and "couldn't look" must never produce the same output.
 - [A write with no reader reports success](a-write-with-no-reader-reports-success.md): a confirmation is only true if something consumes what was written, including the agent's own reports.
 - [In an unattended system, a question is a failure](in-an-unattended-system-a-question-is-a-failure.md): a headless run that ends by asking something did nothing, and exited 0.
+- [Ask when it last produced something](ask-when-it-last-produced-something.md): every check was green while the coding lane delivered nothing for ten weeks.
+- [A summary of a summary is not sourced](a-summary-of-a-summary-is-not-sourced.md): every link resolved, and 17 of 42 claims were wrong or overstated.
 
 ## Oversight
 
@@ -17,8 +19,12 @@ These are field-tested rules from running a production agent. Each one came from
 - [Audit your instruments by what they caught](audit-your-instruments-by-what-they-caught.md): seven of eleven incidents in one week were the oversight machinery itself failing; and a flapping alarm that was really a stall.
 - [A classifier is not a security boundary](a-classifier-is-not-a-security-boundary.md): two red-team rounds got through a tool classifier 24 and then 12 ways; it can propose, the broker enforcing argument shape is the boundary.
 - [Review without the builder's conclusions](review-without-the-builders-conclusions.md): an adversarial reviewer that hasn't seen the builder's write-up, and holds that live in the history rather than in a ticket.
+- [A guard must fail closed at the harness](a-guard-must-fail-closed-at-the-harness.md): a guard that froze or crashed approved everything, and its own tests couldn't show it.
+- [A new guard on the only path starts by watching](a-new-guard-on-the-only-path-starts-by-watching.md): two sensible guards would have blocked urgent alerts and messages I had already approved.
+- [Building must not starve running](building-must-not-starve-running.md): a build run used up the allowance production depended on, and the agent stopped for about 60 hours.
 
 ## Evaluation
 
 - [One verdict per message loses the minority signal](agent-classification-loses-the-minority-signal.md): single-verdict triage drops the item that matters, and re-classification erases the evidence.
 - [Judge-scored agent tests](judge-scored-agent-tests.md): harness rules that stop a model-judged test suite from producing false passes, and an automatic rollback from firing on harness failures.
+- [A builder's own numbers are not evidence](a-builders-own-numbers-are-not-evidence.md): a perfect score on its own cases, then 19 of 24 wrong on someone else's.

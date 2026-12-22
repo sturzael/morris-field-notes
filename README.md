@@ -12,7 +12,7 @@ Authority is set by a written charter in three zones. Zone 1 is routine work: th
 
 It took five generations to get here, and each one died of something different. The first was over-built plumbing that never ran. The third was the most instructive: it produced 1,307 proposals, I approved 3, and the system's own post-mortem said it had been *"rewarded for producing output rather than for being right."*
 
-The current version has produced more than a hundred logged findings. They became regression tests (772 so far) and often written engineering patterns. Here are the ones that matter for anyone deploying agents.
+The current version has produced more than a hundred logged findings. They became regression tests (772 at the end of November) and often written engineering patterns. Here are the ones that matter for anyone deploying agents.
 
 ## 1. A rule in a prompt is weaker than a missing tool
 
@@ -63,6 +63,17 @@ Three more incidents from the last weeks of November fit the same picture.
 - **A review hold leaked.** A change held for security review went live on a branch merged for other reasons. Security-boundary changes now get an adversarial review by an agent that hasn't seen the builder's conclusions, and holds have to live in the history.
 
 Details are in [`patterns/`](patterns/).
+
+## 7. December: many builders, one owner
+
+In December I changed how the system gets built. Up to seven agents worked in parallel under a coordinating agent, with separate agents checking their work, and some days ended in several releases. The checkers earned their place. The failures moved again.
+
+- **Green checks on dead jobs.** An audit asked when each job had last *produced* something. The coding lane had delivered nothing for ten weeks, with every check passing. That is section 2 again, four months after I wrote the principle down. [More](patterns/ask-when-it-last-produced-something.md)
+- **Builders grade themselves generously.** One agent reported a perfect score on a rule for sending messages without me. An independent agent's cases broke it 19 times out of 24. [More](patterns/a-builders-own-numbers-are-not-evidence.md)
+- **The guard failed open where I wasn't looking.** Inside, it refused on any doubt. If it froze or crashed, the agent's harness took silence as a yes. [More](patterns/a-guard-must-fail-closed-at-the-harness.md)
+- **Building it stopped it.** An overnight build run used up the allowance the live agent depends on, and Morris stood still for about 60 hours. I had authorised the run. [More](patterns/building-must-not-starve-running.md)
+
+The scorecard is sobering. After all that work, the machinery for owning a responsibility from start to finish is live, and none of the six I'm aiming for works end to end yet.
 
 ## What I believe now
 
