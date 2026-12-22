@@ -8,7 +8,7 @@ Every outgoing message passes through one point. That is good design, and it mea
 
 Twice in two days an agent added a sensible guard at that point, enforcing from its first release.
 
-The first held back anything that didn't need me right now. In testing, it sent an urgent security alert to an internal log and queued a message saying a client's site was down.
+The first held back anything that didn't need me right now. In testing, it diverted a post marked urgent to an internal log, and queued "Client site is down" for the next morning.
 
 The second refused "test" posts from scheduled jobs. It also refused "Ignore the failing test on staging", a bare thumbs-up, and messages I had already approved. If it hit an error of its own, it refused the message too.
 

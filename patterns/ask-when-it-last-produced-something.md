@@ -9,9 +9,9 @@ Every automated job has a check, and every check is green. The checks ask whethe
 In December I audited the whole system with one question: when did each job last produce something a person would notice?
 
 - The coding lane had delivered nothing for ten weeks. One job in it had been retried 2,999 times, and 57 others were stuck behind it.
-- Pull-request review ran every 20 minutes against repositories nobody used any more.
+- Pull-request review ran every 20 minutes against two old repositories, and none of the ones we work in now.
 - Session summaries had stopped reaching the server a month earlier. A command didn't exist on one machine, and the line ended in `|| true`.
-- 97 notes to me were marked as shown, on a screen that never read them.
+- 97 notes to me had been held back with a receipt saying they were on my screen. That screen never showed them. (41 were also set to go by email, so I may have seen some.)
 
 We had spent that same day building new features. Several of them were meant to solve problems these faults were causing.
 

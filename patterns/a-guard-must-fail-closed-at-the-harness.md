@@ -6,7 +6,7 @@ A safety guard runs before each tool call. Inside, it is careful: it refuses on 
 
 ## What happened
 
-In the command-line agent I use, one exit code from a pre-tool hook blocks the call. Any other failure lets the call through: a crash, an out-of-memory kill, or no answer before the time limit. So a guard that froze or died approved everything, and none of its own tests could show it.
+In the command-line agent I use, a pre-tool hook blocks a call by answering "deny" in time, or by exiting with one particular code. Any other failure lets the call through: a crash, an out-of-memory kill, or no answer before the time limit. My own jobs were protected against a crash but not a freeze. Jobs for other companies were protected against neither. None of the guard's own tests could show it. This was reproduced in tests; I don't know of a case in live work.
 
 It surfaced as a red test on an overloaded machine. The test passed three times out of three when run alone, which usually earns the label "flaky". It was investigated instead. The red row itself turned out to be a correct refusal that the test had mislabelled. The hole was found on the way to working that out.
 

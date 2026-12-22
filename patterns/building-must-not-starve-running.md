@@ -6,9 +6,9 @@ The production agent and the agents that build it draw on one usage allowance. A
 
 ## What happened
 
-I told an overnight build run to use the rest of the week's allowance. It stopped at its ceiling at 22:00, and its handover looked healthy. At 02:18 the production agent's next job was refused, and everything it does with a model stopped for about 60 hours: no morning brief, no inbox, no follow-ups.
+I told a build run to use the rest of the week's allowance. It stopped at its own limit that evening, and its handover looked healthy. At 02:18 the production agent's next job was refused, and everything it does with a model stopped for about 60 hours: no morning brief, no inbox, no follow-ups. The build run is the likely cause. I haven't confirmed it from the account's own usage records. It was also the second time that week: the same allowance had run out six days earlier, for about a day.
 
-The recovery had its own lesson. A release that handled long pauses properly was ready, but a late test failure pushed it to an hour after the allowance came back. In that hour the old version ran, looked back one day instead of three, and marked itself up to date. 23 emails were never read by the agent, and I had to be given a list.
+The recovery had its own lesson. A release that handled long pauses properly was ready, but a late test failure pushed it to an hour after the allowance came back. In that hour the old version ran, looked back one day instead of three, and marked itself up to date. 23 emails were never looked at by the agent, and I was given a list to go through instead.
 
 ## The rule
 

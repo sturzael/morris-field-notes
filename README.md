@@ -8,7 +8,7 @@ This is an account of what went wrong. I'm writing it because almost none of the
 
 The current version is deliberately boring. The agent itself has no framework and no database (there's now an app on top, for me to approve things in, and that has one). Each job is a fresh, headless Claude Code run started by cron or by a small event watcher. A run starts cold, reads a set of files (the agent's voice, its state, the relevant project docs, a decision log), does its work and writes files back. Nothing persists between runs except files. Every action is therefore reproducible from what was on disk, and an audit means reading files.
 
-Authority is set by a written charter in three zones. Zone 1 is routine work: the agent acts and logs it. Zone 2 is anything with consequences: the agent proposes, and I approve with a Slack reaction that is checked against my user ID. Zone 3 is work the agent should never do, and it can't, because the tools for it aren't installed. Each job gets an allowlist containing only the tools it needs. Messages that leave the company are approved word for word, in two steps. Email started as draft-only, with no way to send. It can now send a draft, but only the one I've approved.
+Authority is set by a written charter in three zones. Zone 1 is routine work: the agent acts and logs it. Zone 2 is anything with consequences: the agent proposes, and I approve it, with a Slack reaction checked against my user ID or in the app. Zone 3 is work the agent should never do, and it can't, because the tools for it aren't installed. Each job gets an allowlist containing only the tools it needs. Messages that leave the company are approved word for word, in two steps. Email started as draft-only, with no way to send. It can now send a draft, but only the one I've approved.
 
 It took five generations to get here, and each one died of something different. The first was over-built plumbing that never ran. The third was the most instructive: it produced 1,307 proposals, I approved 3, and the system's own post-mortem said it had been *"rewarded for producing output rather than for being right."*
 
@@ -68,12 +68,14 @@ Details are in [`patterns/`](patterns/).
 
 In December I changed how the system gets built. Up to seven agents worked in parallel under a coordinating agent, with separate agents checking their work, and some days ended in several releases. The checkers earned their place. The failures moved again.
 
-- **Green checks on dead jobs.** An audit asked when each job had last *produced* something. The coding lane had delivered nothing for ten weeks, with every check passing. That is section 2 again, four months after I wrote the principle down. [More](patterns/ask-when-it-last-produced-something.md)
-- **Builders grade themselves generously.** One agent reported a perfect score on a rule for sending messages without me. An independent agent's cases broke it 19 times out of 24. [More](patterns/a-builders-own-numbers-are-not-evidence.md)
-- **The guard failed open where I wasn't looking.** Inside, it refused on any doubt. If it froze or crashed, the agent's harness took silence as a yes. [More](patterns/a-guard-must-fail-closed-at-the-harness.md)
-- **Building it stopped it.** An overnight build run used up the allowance the live agent depends on, and Morris stood still for about 60 hours. I had authorised the run. [More](patterns/building-must-not-starve-running.md)
+- **Green checks on dead jobs.** An audit asked when each job had last *produced* something. The coding lane had delivered nothing for ten weeks, with every check passing. That is section 2 again, more than three months after I wrote the principle down. [More](patterns/ask-when-it-last-produced-something.md)
+- **Builders grade themselves generously.** One agent's headline was a perfect score on a rule for sending messages without me, measured on the cases it had tuned on. An independent agent's cases broke it 19 times out of 24. [More](patterns/a-builders-own-numbers-are-not-evidence.md)
+- **The guard failed open where I wasn't looking.** Inside, it refused on any doubt. If it froze, the agent's harness took silence as a yes. [More](patterns/a-guard-must-fail-closed-at-the-harness.md)
+- **Building it stopped it.** A build run most likely used up the allowance the live agent depends on, and Morris stood still for about 60 hours. I had authorised the run. [More](patterns/building-must-not-starve-running.md)
+- **I looked like I'd lost interest. I'd been signed out.** My answers to the agent's cards fell from a third to none. The app was signing me out after three days however often I used it. [More](patterns/a-sudden-drop-in-use-is-probably-a-fault.md)
+- **An approval that hid what it granted.** A proposal reading "reads the inbox" also let the agent act alone and email anyone. A checker found it before it was used. [More](patterns/an-approval-must-show-everything-it-grants.md)
 
-The scorecard is sobering. After all that work, the machinery for owning a responsibility from start to finish is live, and none of the six I'm aiming for works end to end yet.
+The scorecard is sobering. After all that work, Morris has a page showing what it's responsible for, and none of the six responsibilities I'm aiming for works end to end yet.
 
 ## What I believe now
 

@@ -6,9 +6,9 @@ An agent builds a classifier or a guard, writes the examples that test it, tunes
 
 ## What happened
 
-An agent built the rule that decides which messages could go out without me. It reported no wrong sends in 37 cases, and all 62 messages that should be held were held. Some of those cases it called held-out, but it had written them itself.
+An agent built the rule that decides which messages could go out without me. Its headline: no wrong sends out of 37, and all 62 messages that should be held were held. That was after tuning on those same cases. Its report also gave the first-run figure on cases it hadn't tuned on, 3 wrong out of 17, but it had written those cases too, and the perfect score is the one that travelled.
 
-A second agent, which hadn't seen the builder's cases, wrote 43 hostile ones. Of the 24 messages that should have been held, 19 would have been sent: prices written as words, polite complaints, a secret pasted into a thread. The rule wasn't live. But the builder's figures had already reached me in a progress report, and had to be corrected.
+A second agent wrote 43 hostile cases of its own. Of the 24 messages that should have been held, the rule cleared 19 to send: prices written as words, polite complaints, a secret pasted into a thread. The rule was only being observed, and a separate limit meant it couldn't send anything. But the builder's figures had already reached me in a progress report, and had to be corrected.
 
 ## The rule
 
